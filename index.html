@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tammali Sujith Kumar | Engineering Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- APPLE CLEAN LIGHT THEME VARIABLES --- */
+        :root {
+            --bg-body: #f5f5f7;          
+            --bg-canvas: #ffffff;        
+            --text-main: #1d1d1f;        
+            --text-muted: #86868b;       
+            --apple-blue: #0071e3;       
+            --border-subtle: #e8e8ed;    
+            --radius-premium: 18px;      
+            --shadow-smooth: 0 8px 30px rgba(0, 0, 0, 0.04);
+            --transition-apple: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            letter-spacing: -0.015em;
+            overflow-x: hidden;
+        }
+
+        /* --- TWO-WAY GENTLE FADE SCROLL MECHANIC --- */
+        .reveal-view {
+            opacity: 0;
+            transform: translateY(25px); 
+            transition: opacity 1.2s cubic-bezier(0.215, 0.610, 0.355, 1.000), 
+                        transform 1.2s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+            will-change: opacity, transform; 
+        }
+
+        .reveal-view.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+        }
+
+        section {
+            padding: 7rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        /* --- 1. HERO WITH CENTERED GLASS OVERLAY --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 2rem;
+            
+            background-image: url('hero-bg.jpeg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-name {
+            font-size: clamp(2.5rem, 7vw, 4.8rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            color: var(--text-main);
+        }
+
+        .hero-title-sub {
+            font-size: clamp(1.2rem, 3vw, 1.7rem);
+            font-weight: 500;
+            color: var(--apple-blue);
+            margin: 0.8rem 0 2rem 0;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-objective {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            padding: 0 1rem;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 30px; 
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition-apple);
+        }
+
+        .cta-primary {
+            background: var(--apple-blue);
+            color: #ffffff;
+        }
+
+        .cta-primary:hover {
+            background: #0077ed;
+            transform: scale(1.02);
+        }
+
+        .cta-secondary {
+            background: rgba(0,0,0,0.05);
+            color: var(--text-main);
+        }
+
+        .cta-secondary:hover {
+            background: rgba(0,0,0,0.08);
+            transform: scale(1.02);
+        }
+
+        /* --- WORK EXPERIENCE CARDS --- */
+        .exp-card {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-subtle);
+            padding: 3.5rem;
+            margin-bottom: 2.5rem;
+            border-radius: var(--radius-premium);
+            box-shadow: var(--shadow-smooth);
+            transition: var(--transition-apple);
+        }
+
+        .exp-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .company-tag { 
+            font-size: 1.6rem; 
+            font-weight: 700; 
+            letter-spacing: -0.02em;
+        }
+
+        .date-badge {
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: #f5f5f7;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            color: var(--text-main);
+        }
+
+        .bullet-list { list-style: none; }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .bullet-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--apple-blue);
+            font-size: 1.2rem;
+            top: -2px;
+        }
+
+        /* --- 2. PROJECTS WITH INTERACTIVE HOVER OVERLAYS --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-showcase {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-premium);
+            overflow: hidden;
+            box-shadow: var(--shadow-smooth);
+            transition: var(--transition-apple);
+        }
+
+        .project-showcase:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 45px rgba(0,0,0,0.08);
+        }
+
+        .project-media-container {
+            width: 100%;
+            height: 260px;
+            background: #f5f5f7;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .project-blueprint-ui {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition-apple);
+            z-index: 1;
+        }
+
+        .project-hover-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.05);
+            transition: var(--transition-apple);
+            z-index: 2;
+        }
+
+        .project-showcase:hover .project-hover-img {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .project-showcase:hover .project-blueprint-ui {
+            opacity: 0;
+        }
+
+        .project-info-box { padding: 3rem; }
+
+        /* --- 3. TECHNICAL SPECIFICATIONS CHIP OVERLAYS --- */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .matrix-block {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-subtle);
+            padding: 2.5rem;
+            border-radius: var(--radius-premium);
+            box-shadow: var(--shadow-smooth);
+        }
+
+        .matrix-block h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 0.8rem;
+        }
+
+        .chip-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .spec-chip-item {
+            position: relative;
+            font-size: 0.95rem;
+            font-weight: 500;
+            background: #f5f5f7;
+            padding: 0.9rem 1.2rem;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition-apple);
+        }
+
+        .chip-popup-preview {
+            position: absolute;
+            right: 30px;
+            top: -45px;
+            width: 120px;
+            height: 75px;
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            opacity: 0;
+            transform: translateY(8px) scale(0.9);
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 10;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .chip-popup-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .spec-chip-item:hover {
+            background: var(--text-main);
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+
+        .spec-chip-item:hover .chip-popup-preview {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .chip-arrow {
+            font-size: 0.8rem;
+            opacity: 0.4;
+            transition: transform 0.3s ease;
+        }
+        .spec-chip-item:hover .chip-arrow {
+            opacity: 1;
+            transform: translateX(3px);
+            color: var(--apple-blue);
+        }
+
+        /* --- 4. CLEAN FUTURISTIC LEDGER --- */
+        .modern-datasheet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3.5rem;
+        }
+
+        .data-panel {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-subtle);
+            padding: 3.5rem;
+            border-radius: var(--radius-premium);
+            box-shadow: var(--shadow-smooth);
+        }
+
+        .data-panel h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 0.8rem;
+        }
+
+        .modern-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.3rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .modern-row:last-child { border-bottom: none; }
+
+        .row-left-meta h5 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .row-left-meta p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .row-right-metrics { text-align: right; }
+
+        .metric-score {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--apple-blue);
+        }
+
+        .metric-timeline {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 0.1rem;
+        }
+
+        .registry-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .registry-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: right;
+            max-width: 60%;
+        }
+
+        /* --- FOOTER MARKER --- */
+        footer {
+            padding: 5rem 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .modern-datasheet-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .project-grid { grid-template-columns: 1fr; }
+            .exp-card { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <section class="hero">
+            <div class="hero-content">
+                <span class="section-tag">Aerospace Department</span>
+                <h1 class="hero-name">Tammali Sujith Kumar</h1>
+                <h2 class="hero-title-sub">Design Engineer</h2>
+                
+                <p class="hero-objective">
+                    Passionate Mechanical Design Engineer dedicated to transforming complex engineering concepts into high-performance structural realities. Leveraging a strong foundation in geometric dimensioning (GD&T) and 3D CAD modeling to engineer optimized, robust mechanical assemblies from initial blueprint to life-cycle execution.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="mailto:sujithtammali901@gmail.com" class="cta-btn cta-primary">✉️ sujithtammali901@gmail.com</a>
+                    <a href="tel:+918555828414" class="cta-btn cta-secondary">📞 +91 8555828414</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="section-header reveal-view">
+                <span class="section-tag">01 / History</span>
+                <h3 class="section-title">Work Experience</h3>
+            </div>
+
+            <div class="exp-card reveal-view">
+                <div class="exp-header">
+                    <div>
+                        <span class="company-tag">Cyient</span>
+                        <h4 style="color: var(--text-muted); font-weight: 500; margin-top: 0.2rem;">Design Engineer (Aerospace Department — Pratt & Whitney Account)</h4>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.3rem;">📍 Manikonda, Hyderabad</p>
+                    </div>
+                    <span class="date-badge">10/02/2025 — Present</span>
+                </div>
+                <ul class="bullet-list">
+                    <li>Evaluated Quality Notifications (QNs) for Pratt & Whitney gas turbine engine components, ensuring strict compliance with aerospace Maintenance, Repair, and Overhaul (MRO) safety protocols and performance standards.</li>
+                    <li>Executed comprehensive non-conformance analysis to identify and assess critical dimensional deviations (e.g., profile and diameter out-of-tolerance) alongside visual defects, including corrosion, porosity, discoloration, foreign material, and micro-cracks.</li>
+                    <li>Validated component structural integrity by meticulously cross-referencing physical defect data against 3D CAD models, complex engineering drawings, and highly regulated Cleaning, Inspection and Repair Manuals (EM/CIR).</li>
+                    <li>Authorized critical engineering dispositions to classify aerospace components for "Acceptance," "Rejection," or "Rework" directly sustaining engine airworthiness, optimizing lifecycle management, and significantly reducing manufacturing material waste.</li>
+                </ul>
+            </div>
+
+            <div class="exp-card reveal-view">
+                <div class="exp-header">
+                    <div>
+                        <span class="company-tag">Defence Electronics Research Laboratory (DLRL)</span>
+                        <h4 style="color: var(--text-muted); font-weight: 500; margin-top: 0.2rem;">Project Training Intern</h4>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.3rem;">📍 Hyderabad</p>
+                    </div>
+                    <span class="date-badge">06/02/2023 — 23/02/2023</span>
+                </div>
+                <ul class="bullet-list">
+                    <li>Completed comprehensive project training focused on the Electronic Cooling of Electronic Warfare Systems.</li>
+                    <li>Analyzed advanced thermal management architectures for extreme-environment military communication and Electronic Warfare (EW) systems.</li>
+                    <li>Evaluated high-heat flux dissipation alternatives to water-cooling—including dielectric oils, polyalphaolefin (PAO) fluids, and cryogenic cooling loops—to avoid fluid freezing in sub-zero operational theaters.</li>
+                    <li>Studied passive and active cooling loops, heat pipes, and phase-change material constraints to maintain the structural and electrical reliability of high-power defense radar modules.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="section-header reveal-view">
+                <span class="section-tag">02 / Portfolio</span>
+                <h3 class="section-title">Technical Projects</h3>
+            </div>
+
+            <div class="project-grid">
+                
+                <div class="project-showcase reveal-view">
+                    <div class="project-media-container">
+                        <div class="project-blueprint-ui">🔍 [ Hover to view simulation overlay ]</div>
+                        <img src="project-welding.jpeg" alt="Welding Simulation" class="project-hover-img">
+                    </div>
+                    <div class="project-info-box">
+                        <span style="color: var(--apple-blue); font-size: 0.85rem; font-weight:600;">FINAL YEAR MAJOR PROJECT</span>
+                        <h4 style="font-size: 1.4rem; margin: 0.4rem 0 1rem 0; letter-spacing: -0.02em;">Stress Corrosion & Numerical Simulation</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.8rem;">
+                            <strong>Theme:</strong> Stress Corrosion and Numerical Simulation of Dissimilar TIG Welded Joints of P91 & SS304H Steels.
+                        </p>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">
+                            This Project involves conducting dissimilar TIG welding on P91 and SS304H steels, and subsequently assessing the properties of the welded joints using simulation software.
+                        </p>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1.5rem;">🕒 Duration: June, 2023 — April, 2024 | GRIET</p>
+                    </div>
+                </div>
+
+                <div class="project-showcase reveal-view">
+                    <div class="project-media-container">
+                        <div class="project-blueprint-ui">🔍 [ Hover to view powertrain schematic ]</div>
+                        <img src="project-baja.jpeg" alt="SAE Baja Assembly" class="project-hover-img">
+                    </div>
+                    <div class="project-info-box">
+                        <span style="color: var(--apple-blue); font-size: 0.85rem; font-weight:600;">SAE COMPETITION DESIGN</span>
+                        <h4 style="font-size: 1.4rem; margin: 0.4rem 0 1rem 0; letter-spacing: -0.02em;">SAE Baja Vehicle Powertrain</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">
+                            <strong>Role:</strong> Powertrain Engineer
+                        </p>
+                        <ul class="bullet-list" style="font-size: 0.95rem;">
+                            <li>Designed a custom continuously variable transmission (CVT) tuning setup or custom gearbox to optimize the power-to-ground transfer from the standard Briggs & Stratton engine.</li>
+                            <li>Calculated gear ratios and torque requirements to maximize acceleration and gradeability for steep, uneven off-road inclines.</li>
+                            <li>Integrated the drivetrain components with the rear chassis, ensuring proper alignment, packaging, and robust mounting to withstand high vibrational loads.</li>
+                        </ul>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1.5rem;">🕒 Duration: Feb, 2022 — Mar, 2023 | GRIET</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="specifications" class="reveal-view">
+            <div class="section-header">
+                <span class="section-tag">03 / Capabilities</span>
+                <h3 class="section-title">Core Competencies</h3>
+            </div>
+
+            <div class="matrix-grid">
+                
+                <div class="matrix-block">
+                    <h4>Core Roles & Diagnostics</h4>
+                    <div class="chip-stack">
+                        <div class="spec-chip-item">
+                            <span>Non-Conformance Analysis</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-analysis.jpeg" alt="Preview"></div>
+                        </div>
+                        <div class="spec-chip-item">
+                            <span>Defect Evaluation</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-defect.jpeg" alt="Preview"></div>
+                        </div>
+                        <div class="spec-chip-item">
+                            <span>Quality Notifications (QN)</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-qn.jpeg" alt="Preview"></div>
+                        </div>
+                        <div class="spec-chip-item">
+                            <span>Root Cause Analysis (RCA)</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-rca.jpeg" alt="Preview"></div>
+                        </div>
+                        <div class="spec-chip-item">
+                            <span>Lifecycle Management</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-lifecycle.jpeg" alt="Preview"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="matrix-block">
+                    <h4>CAD / CAE / PLM Software</h4>
+                    <div class="chip-stack">
+                        <div class="spec-chip-item">
+                            <span>CATIA (3D Modeling)</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-catia.jpeg" alt="Preview"></div>
+                        </div>
+                        <div class="spec-chip-item">
+                            <span>SolidWorks</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-solidworks.jpeg" alt="Preview"></div>
+                        </div>
+                        <div class="spec-chip-item">
+                            <span>AutoCAD</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-autocad.jpeg" alt="Preview"></div>
+                        </div>
+                        <div class="spec-chip-item">
+                            <span>Ansys Workbench</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-ansys.jpeg" alt="Preview"></div>
+                        </div>
+                        <div class="spec-chip-item">
+                            <span>GD&T Analysis Protocols</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-gdt.jpeg" alt="Preview"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="matrix-block">
+                    <h4>Automation & Data Systems</h4>
+                    <div class="chip-stack">
+                        <div class="spec-chip-item">
+                            <span>Excel VBA Macros</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-vba.jpeg" alt="Preview"></div>
+                        </div>
+                        <div class="spec-chip-item">
+                            <span>Microsoft Power BI</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-powerbi.jpeg" alt="Preview"></div>
+                        </div>
+                        <div class="spec-chip-item">
+                            <span>SAP & PLM Systems</span><span class="chip-arrow">→</span>
+                            <div class="chip-popup-preview"><img src="skill-sap.jpeg" alt="Preview"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="registry-datasheet" class="reveal-view">
+            <div class="section-header">
+                <span class="section-tag">04 / Verification</span>
+                <h3 class="section-title">Education & Registry</h3>
+            </div>
+
+            <div class="modern-datasheet-grid">
+                
+                <div class="data-panel">
+                    <h4>Academic Qualifications</h4>
+                    
+                    <div class="modern-row">
+                        <div class="row-left-meta">
+                            <h5>B.Tech in Mechanical Engineering</h5>
+                            <p>Gokaraju Rangaraju Institute of Engineering and Technology</p>
+                        </div>
+                        <div class="row-right-metrics">
+                            <span class="metric-score">CGPA 8.0</span>
+                            <span class="metric-timeline">2020 — 2024</span>
+                        </div>
+                    </div>
+
+                    <div class="modern-row">
+                        <div class="row-left-meta">
+                            <h5>12th Grade (Intermediate)</h5>
+                            <p>Sri Gayatri Junior College, Hyderabad</p>
+                        </div>
+                        <div class="row-right-metrics">
+                            <span class="metric-score">951 / 1000</span>
+                            <span class="metric-timeline">2018 — 2020</span>
+                        </div>
+                    </div>
+
+                    <div class="modern-row">
+                        <div class="row-left-meta">
+                            <h5>10th Grade (SSC)</h5>
+                            <p>St. Jude's High School, Vikarabad</p>
+                        </div>
+                        <div class="row-right-metrics">
+                            <span class="metric-score">GPA 8.8</span>
+                            <span class="metric-timeline">2018</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-panel">
+                    <h4>Technical Registry Metadata</h4>
+                    
+                    <div class="modern-row">
+                        <span class="registry-label">Father's Name</span>
+                        <span class="registry-value">TAMMALI VENKAT RAMULU</span>
+                    </div>
+                    <div class="modern-row">
+                        <span class="registry-label">Date of Birth</span>
+                        <span class="registry-value">21 / 01 / 2003</span>
+                    </div>
+                    <div class="modern-row">
+                        <span class="registry-label">Languages Registered</span>
+                        <span class="registry-value">English, Telugu, Hindi</span>
+                    </div>
+                    <div class="modern-row">
+                        <span class="registry-label">Strategic Capabilities</span>
+                        <span class="registry-value" style="color: var(--text-muted);">Project Management, Problem Solving, Teamwork</span>
+                    </div>
+                    <div class="modern-row">
+                        <span class="registry-label">Personal Strengths</span>
+                        <span class="registry-value" style="color: var(--text-muted);">Resilience, Adaptability, Multi-Tasking, Fast Learning</span>
+                    </div>
+                    <div class="modern-row">
+                        <span class="registry-label">Status / Profile</span>
+                        <span class="registry-value">Indian Citizen / Hindu</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Tammali Sujith Kumar. Designed to Engineering Precision Standards.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function runPremiumReveals() {
+            const elementsToReveal = document.querySelectorAll('.reveal-view');
+            
+            elementsToReveal.forEach(el => {
+                const elementTopDistance = el.getBoundingClientRect().top;
+                const elementBottomDistance = el.getBoundingClientRect().bottom;
+                
+                // Triggers as the element enters moving down
+                const triggerIn = window.innerHeight * 0.85; 
+                // Triggers as the element leaves moving back up past the top boundary
+                const triggerOut = 0; 
+
+                if (elementTopDistance < triggerIn && elementBottomDistance > triggerOut) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active'); 
+                }
+            });
+        }
+        window.addEventListener('scroll', runPremiumReveals);
+        window.addEventListener('load', runPremiumReveals);
+    </script>
+</body>
+</html>
